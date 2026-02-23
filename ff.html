@@ -1,0 +1,1642 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Spice OS v25 - Ultimate Professional</title>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 6.4.0 is already loaded. Using relevant icons for new features. -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        :root {
+            /* --- PRIMARY (ORANGE) --- */
+            --primary-h: 25;
+            --primary-s: 100%;
+            --primary-l: 50%;
+            --primary: hsl(var(--primary-h), var(--primary-s), var(--primary-l));
+            --primary-hover: hsl(var(--primary-h), var(--primary-s), 45%);
+            --primary-bg: hsl(var(--primary-h), var(--primary-s), 96%);
+            --primary-light: hsl(var(--primary-h), var(--primary-s), 90%);
+
+            /* --- NEUTRALS --- */
+            --bg-body: #F8F9FB;
+            --surface: #FFFFFF;
+            --text-main: #0F172A;
+            --text-sub: #64748B;
+            --border: #E2E8F0;
+            --border-light: #F1F5F9;
+
+            /* --- SHADOWS --- */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-primary: 0 10px 15px -3px hsla(var(--primary-h), var(--primary-s), var(--primary-l), 0.2);
+
+            /* --- DIMENSIONS --- */
+            --sidebar-width: 280px;
+            --header-height: 72px;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+        }
+
+        /* --- GLOBAL --- */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            height: 100vh;
+            overflow: hidden;
+            margin: 0;
+            display: flex;
+            font-size: 0.925rem;
+            letter-spacing: -0.01em;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .fw-bold {
+            font-weight: 600 !important;
+        }
+
+        /* Custom Scrollbar - Modern Slim */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+
+        /* --- SIDEBAR --- */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--surface);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border);
+            flex-shrink: 0;
+            z-index: 50;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .brand {
+            height: var(--header-height);
+            display: flex;
+            align-items: center;
+            padding: 0 28px;
+            margin-bottom: 8px;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            background: var(--primary);
+            color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 14px;
+            font-size: 1.25rem;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .brand h4 {
+            font-size: 1.2rem;
+            margin: 0;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px 16px;
+        }
+
+        .menu-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            margin: 24px 12px 8px;
+            letter-spacing: 0.1em;
+            opacity: 0.8;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            color: var(--text-sub);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            margin-bottom: 4px;
+            position: relative;
+        }
+
+        .nav-item:hover {
+            background: var(--primary-bg);
+            color: var(--primary);
+        }
+
+        .nav-item.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .nav-item i {
+            width: 22px;
+            text-align: center;
+            font-size: 1.15rem;
+        }
+
+        .nav-item span {
+            font-size: 0.95rem;
+        }
+
+        /* --- MAIN WRAPPER --- */
+        .main-wrapper {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Header */
+        .top-header {
+            height: var(--header-height);
+            background: var(--surface);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 32px;
+            flex-shrink: 0;
+            z-index: 40;
+        }
+
+        .page-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0;
+        }
+
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-sub);
+            cursor: pointer;
+            position: relative;
+            background: var(--surface);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .icon-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-bg);
+            transform: translateY(-1px);
+        }
+
+        .badge-dot {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 10px;
+            height: 10px;
+            background: #EF4444;
+            border-radius: 50%;
+            border: 2px solid var(--surface);
+        }
+
+        /* --- VIEWS --- */
+        .view-section {
+            flex: 1;
+            overflow: hidden;
+            display: none;
+            padding: 24px;
+            flex-direction: column;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .view-section.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- POS LAYOUT --- */
+        .pos-container {
+            display: flex;
+            gap: 28px;
+            height: 100%;
+            overflow: hidden;
+            padding-bottom: 24px;
+        }
+
+        .pos-left {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            overflow: hidden;
+        }
+
+        /* Mode Switcher */
+        .mode-switcher {
+            background: #E2E8F0;
+            padding: 4px;
+            border-radius: 30px;
+            display: flex;
+        }
+
+        .mode-switcher .btn {
+            border: none;
+            border-radius: 25px;
+            padding: 6px 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .mode-switcher .btn.active {
+            background: var(--text-main);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .mode-switcher .btn:hover:not(.active) {
+            background: rgba(0, 0, 0, 0.05);
+        }
+
+        /* Categories */
+        .cat-scroll {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            flex-shrink: 0;
+            mask-image: linear-gradient(to right, black 85%, transparent);
+        }
+
+        .cat-btn {
+            padding: 10px 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-sub);
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-btn.active {
+            background: var(--text-main);
+            color: white;
+            border-color: var(--text-main);
+            box-shadow: var(--shadow-md);
+        }
+
+        .cat-btn:hover:not(.active) {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        /* Product Grid */
+        .prod-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            overflow-y: auto;
+            padding: 4px;
+            padding-bottom: 100px;
+        }
+
+        .prod-card {
+            background: var(--surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .prod-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .prod-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            margin-bottom: 12px;
+            background: var(--bg-body);
+        }
+
+        .prod-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.2;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .prod-price {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .add-btn-icon {
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            width: 34px;
+            height: 34px;
+            background: var(--primary-bg);
+            color: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .prod-card:hover .add-btn-icon {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Cart Panel */
+        .cart-panel {
+            width: 380px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--border-light);
+            background: var(--surface);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cart-footer {
+            padding: 24px;
+            border-top: 1px solid var(--border-light);
+            background: var(--surface);
+            box-shadow: 0 -10px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 12px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            background: var(--bg-body);
+            transition: all 0.2s ease;
+        }
+
+        .cart-item:hover {
+            background: white;
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .cart-item-price {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 0.85rem;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 4px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .qty-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: none;
+            background: var(--bg-body);
+            color: var(--text-main);
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .qty-val {
+            font-weight: 700;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        /* --- DASHBOARD WIDGETS --- */
+        .stat-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 28px;
+            box-shadow: var(--shadow-sm);
+            height: 100%;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--primary);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .stat-card:hover::after {
+            opacity: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 12px;
+        }
+
+        .stat-val {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 0;
+            color: var(--text-main);
+            letter-spacing: -0.04em;
+        }
+
+        .stat-trend {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .chart-box {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            height: 100%;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        /* --- TABLES (Data Tables) --- */
+        .data-table-container {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            flex-grow: 1;
+            overflow-y: auto;
+        }
+
+        .table thead th {
+            background: #F8FAFC;
+            font-weight: 700;
+            color: var(--text-sub);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            letter-spacing: 0.05em;
+        }
+
+        .table tbody td {
+            padding: 18px 24px;
+            vertical-align: middle;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .table tbody tr {
+            transition: 0.2s;
+        }
+
+        .table tbody tr:hover {
+            background-color: #F1F5F9;
+        }
+
+        .status-badge {
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .status-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .status-success {
+            background: #DCFCE7;
+            color: #166534;
+        }
+
+        .status-success::before {
+            background: #22C55E;
+        }
+
+        .status-danger {
+            background: #FEE2E2;
+            color: #991B1B;
+        }
+
+        .status-danger::before {
+            background: #EF4444;
+        }
+
+        .status-warning {
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-warning::before {
+            background: #F59E0B;
+        }
+
+        .status-info {
+            background: #DBEAFE;
+            color: #1E40AF;
+        }
+
+        .status-info::before {
+            background: #3B82F6;
+        }
+
+
+        /* --- FLOOR PLAN --- */
+        .table-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 24px;
+            overflow-y: auto;
+            padding-bottom: 40px;
+        }
+
+        .table-card {
+            background: white;
+            border: 2px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 32px 24px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+        }
+
+        .table-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .table-card i {
+            font-size: 2rem;
+            color: var(--text-sub);
+            margin-bottom: 16px;
+            transition: 0.3s;
+        }
+
+        .table-card:hover i {
+            color: var(--primary);
+        }
+
+        .table-card.occupied {
+            background: #FEF2F2;
+            border-color: #F87171;
+        }
+
+        .table-card.occupied i {
+            color: #EF4444;
+        }
+
+        .table-card.occupied h5 {
+            color: #991B1B;
+        }
+
+        /* --- DARK THEME OVERRIDES --- */
+        body.dark-theme {
+            --bg-body: #0B0F1A;
+            --surface: #161B22;
+            --text-main: #F8FAFC;
+            --text-sub: #94A3B8;
+            --border: #30363D;
+            --border-light: #21262D;
+            --primary-bg: rgba(255, 107, 0, 0.1);
+        }
+
+        body.dark-theme .top-header,
+        body.dark-theme .sidebar {
+            border-color: var(--border);
+        }
+
+        body.dark-theme .icon-btn {
+            background: #21262D;
+            border-color: var(--border);
+        }
+
+        body.dark-theme .icon-btn:hover {
+            background: var(--border);
+        }
+
+        body.dark-theme .nav-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        body.dark-theme .stat-card,
+        body.dark-theme .chart-box,
+        body.dark-theme .prod-card,
+        body.dark-theme .cart-panel,
+        body.dark-theme .data-table-container,
+        body.dark-theme .table-card {
+            background: var(--surface);
+            border-color: var(--border);
+            box-shadow: none;
+        }
+
+        body.dark-theme .table thead th {
+            background: #0D1117;
+            color: var(--text-sub);
+            border-bottom-color: var(--border);
+        }
+
+        body.dark-theme .table tbody td {
+            border-bottom-color: var(--border-light);
+        }
+
+        body.dark-theme .table tbody tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        body.dark-theme .cat-btn {
+            background: #21262D;
+            border-color: var(--border);
+        }
+
+        body.dark-theme .cat-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        body.dark-theme .cart-header,
+        body.dark-theme .cart-footer {
+            background: var(--surface);
+            border-color: var(--border);
+        }
+
+        body.dark-theme .cart-item {
+            background: #0D1117;
+            border-color: var(--border);
+        }
+
+        body.dark-theme .form-control,
+        body.dark-theme .form-select {
+            background: #0D1117;
+            border-color: var(--border);
+            color: white;
+        }
+
+        /* Receipt Modal Styles */
+        .receipt-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 3000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .receipt-box {
+            background: #fff;
+            width: 380px;
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes popIn {
+            from {
+                transform: scale(0.9) translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Receipt Modal (unchanged) -->
+    <div class="receipt-overlay" id="receiptModal">
+        <div class="receipt-box">
+            <div class="text-center fw-bold mb-2 fs-5">SPICE RESTAURANT</div>
+            <div class="text-center small text-muted mb-4">Main St, Food City</div>
+
+            <div class="d-flex justify-content-between small"><span>Order ID:</span><span id="rec-id"></span></div>
+            <div class="d-flex justify-content-between small mb-2"><span>Date:</span><span id="rec-date"></span></div>
+
+            <div style="border-top: 1px dashed #000; margin: 12px 0;"></div>
+            <div id="rec-items"></div>
+            <div style="border-top: 1px dashed #000; margin: 12px 0;"></div>
+
+            <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>Rs <span
+                        id="rec-total"></span></span></div>
+
+            <div class="mt-4 d-flex gap-2 d-print-none">
+                <button class="btn btn-dark w-100 btn-sm" onclick="window.print()"><i
+                        class="fas fa-print me-2"></i>Print</button>
+                <button class="btn btn-outline-secondary w-100 btn-sm" onclick="closeReceipt()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar with Advanced Items -->
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-icon"><i class="fas fa-pepper-hot"></i></div>
+            <h4 class="m-0 fw-bold fs-5">Spice OS</h4>
+        </div>
+
+        <div class="sidebar-content">
+            <!-- Updated text to Main Dashboard to match image -->
+            <a href="#" onclick="switchView('DASHBOARD')" class="nav-item active"><i class="fas fa-chart-pie"></i>
+                <span>Main Dashboard</span></a>
+
+            <div class="menu-label">Operations</div>
+            <a href="#" onclick="switchView('POS')" class="nav-item"><i class="fas fa-cash-register"></i> <span>POS
+                    Terminal</span></a>
+            <a href="#" onclick="switchView('TABLES')" class="nav-item"><i class="fas fa-chair"></i> <span>Floor
+                    Plan</span></a>
+
+            <!-- Sales History (replaces Orders/Receipts) -->
+            <a href="#" onclick="switchView('SALES_HISTORY')" class="nav-item"><i class="fas fa-history"></i>
+                <span>Sales History</span></a>
+
+            <!-- Deleted Sales History (New Item) -->
+            <a href="#" onclick="switchView('DELETED_SALES')" class="nav-item"><i class="fas fa-trash-alt"></i>
+                <span>Deleted Sales</span></a>
+
+            <!-- Manage Expenses (New Item) -->
+            <a href="#" onclick="switchView('EXPENSES')" class="nav-item"><i class="fas fa-wallet"></i> <span>Manage
+                    Expenses</span></a>
+
+            <!-- Manage Inventory (Moved from Management, renamed Inventory link) -->
+            <a href="#" onclick="switchView('INVENTORY')" class="nav-item"><i class="fas fa-boxes"></i> <span>Manage
+                    Inventory</span></a>
+
+            <div class="menu-label">Management</div>
+            <!-- Sales Summary (replaces Reports) -->
+            <a href="#" onclick="switchView('SALES_SUMMARY')" class="nav-item"><i class="fas fa-chart-bar"></i>
+                <span>Sales Summary</span></a>
+            <a href="#" onclick="switchView('MENU')" class="nav-item"><i class="fas fa-utensils"></i> <span>Menu
+                    Mgmt</span></a>
+            <a href="#" onclick="switchView('WAITERS')" class="nav-item"><i class="fas fa-user-tie"></i>
+                <span>Waiters</span></a>
+
+            <div class="menu-label">System</div>
+            <a href="#" onclick="switchView('SETTINGS')" class="nav-item"><i class="fas fa-cog"></i>
+                <span>Settings</span></a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-wrapper">
+
+        <header class="top-header">
+            <h4 class="page-title" id="page-title">Dashboard</h4>
+            <div class="d-flex align-items-center gap-3">
+
+                <!-- Theme Toggle Button (New Item) -->
+                <div class="icon-btn" onclick="toggleTheme()">
+                    <i class="fas fa-sun" id="theme-icon"></i>
+                </div>
+
+                <div class="icon-btn">
+                    <i class="far fa-bell"></i>
+                    <span class="badge-dot" id="notif-dot"></span>
+                </div>
+                <button class="btn btn-primary d-md-none rounded-circle" style="width:40px;height:40px;padding:0"
+                    onclick="toggleCart()">
+                    <i class="fas fa-shopping-bag"></i>
+                </button>
+                <div class="d-none d-md-flex align-items-center gap-3 ps-3 border-start">
+                    <div class="text-end" style="line-height:1.3">
+                        <div class="fw-bold text-dark" style="font-size:0.9rem">Admin User</div>
+                        <div class="text-muted" style="font-size:0.75rem">Manager</div>
+                    </div>
+                    <div class="bg-dark text-white rounded-circle d-flex align-items-center justify-content-center fw-bold"
+                        style="width:38px;height:38px;font-size:0.9rem">A</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD View (unchanged) -->
+        <div id="view-DASHBOARD" class="view-section active">
+            <div class="row g-4 mb-4">
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="text-muted small fw-bold mb-2">TOTAL REVENUE</div>
+                        <div class="stat-val">Rs 142,500</div>
+                        <div class="text-success small fw-bold"><i class="fas fa-arrow-up"></i> 12.5% vs yesterday</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="text-muted small fw-bold mb-2">TOTAL ORDERS</div>
+                        <div class="stat-val">384</div>
+                        <div class="text-primary small fw-bold">45 Pending Delivery</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="text-muted small fw-bold mb-2">ACTIVE TABLES</div>
+                        <div class="stat-val">8 / 12</div>
+                        <div class="text-warning small fw-bold">Occupancy 66%</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-6">
+                    <div class="stat-card">
+                        <div class="text-muted small fw-bold mb-2">LOW STOCK</div>
+                        <div class="stat-val text-danger">4 Items</div>
+                        <div class="text-muted small">Needs Restocking</div>
+                    </div>
+                </div>
+            </div>
+            <div class="row g-4 h-100">
+                <div class="col-md-8">
+                    <div class="chart-box">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold m-0">Revenue Analytics</h5>
+                            <select class="form-select form-select-sm w-auto border-0 bg-light fw-bold">
+                                <option>Last 7 Days</option>
+                            </select>
+                        </div>
+                        <canvas id="salesChart" style="max-height: 300px;"></canvas>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="chart-box">
+                        <h5 class="fw-bold mb-4">Top Selling Items</h5>
+                        <div id="top-items"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- POS View (unchanged) -->
+        <div id="view-POS" class="view-section">
+            <div class="pos-container">
+                <div class="pos-left">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div class="bg-white border rounded-pill p-1 d-flex">
+                            <button class="btn btn-sm rounded-pill btn-dark px-3 fw-bold"
+                                onclick="setMode(this)">Dine-In</button>
+                            <button class="btn btn-sm rounded-pill btn-light px-3 fw-bold"
+                                onclick="setMode(this)">Takeaway</button>
+                        </div>
+                        <div class="badge bg-light text-dark border px-3 py-2 fw-bold" id="pos-info">Select Table</div>
+                    </div>
+
+                    <div class="cat-scroll" id="cat-list"></div>
+                    <div class="prod-grid" id="prod-grid"></div>
+                </div>
+
+                <div class="cart-panel" id="cart-panel">
+                    <div class="cart-header">
+                        <div>
+                            <h6 class="m-0 fw-bold">Current Order</h6>
+                            <small class="text-muted">#ORD-NEW</small>
+                        </div>
+                        <button class="btn btn-sm btn-light d-md-none" onclick="toggleCart()"><i
+                                class="fas fa-times"></i></button>
+                    </div>
+                    <div class="cart-items" id="cart-items">
+                        <div class="text-center mt-5 text-muted small">
+                            <i class="fas fa-utensils fs-1 mb-3 opacity-25"></i><br>Select items to add
+                        </div>
+                    </div>
+                    <div class="cart-footer">
+                        <div class="d-flex justify-content-between mb-2 small text-muted"><span>Subtotal</span><span>Rs
+                                <span id="subtotal">0</span></span></div>
+                        <div class="d-flex justify-content-between mb-2 small text-muted"><span>Tax (10%)</span><span>Rs
+                                <span id="tax">0</span></span></div>
+                        <div class="d-flex justify-content-between mb-3 fw-bold fs-5 text-dark">
+                            <span>Total</span><span>Rs <span id="total">0</span></span>
+                        </div>
+                        <button class="btn btn-primary w-100 py-2 fw-bold shadow-sm" onclick="checkout()">Checkout
+                            Order</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLES View (unchanged) -->
+        <div id="view-TABLES" class="view-section">
+            <div class="d-flex justify-content-between mb-4 align-items-center">
+                <h5 class="fw-bold m-0">Floor Management</h5>
+                <div class="d-flex gap-2">
+                    <span class="badge bg-white text-dark border fw-normal px-3 py-2">Free</span>
+                    <span
+                        class="badge bg-danger bg-opacity-10 text-danger border border-danger fw-normal px-3 py-2">Occupied</span>
+                </div>
+            </div>
+            <div class="table-grid" id="floor-grid"></div>
+        </div>
+
+        <!-- SALES HISTORY View (Modified ID from RECEIPTS) -->
+        <div id="view-SALES_HISTORY" class="view-section">
+            <h5 class="fw-bold mb-4">Sales History (Completed Orders)</h5>
+            <div class="data-table-container">
+                <table class="table table-hover m-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Order ID</th>
+                            <th>Date/Time</th>
+                            <th>Type</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receipt-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- DELETED SALES View (New View Section) -->
+        <div id="view-DELETED_SALES" class="view-section">
+            <div class="d-flex justify-content-between mb-4 align-items-center">
+                <h5 class="fw-bold m-0">Deleted Sales History</h5>
+                <button class="btn btn-sm btn-outline-danger px-3"><i class="fas fa-eraser me-2"></i>Clear All</button>
+            </div>
+            <div class="data-table-container">
+                <table class="table table-hover m-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Order ID</th>
+                            <th>Deletion Time</th>
+                            <th>Deleted By</th>
+                            <th>Total</th>
+                            <th>Reason</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="ps-4 text-muted" colspan="5">No deleted sales records found.</td>
+                        </tr>
+                        <!-- Example row
+                        <tr><td class="ps-4 fw-bold">ORD-1001</td><td>10:00 AM</td><td>Manager A</td><td class="fw-bold">Rs 1500</td><td>Customer Cancelled</td></tr>
+                        -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- EXPENSES View (New View Section) -->
+        <div id="view-EXPENSES" class="view-section">
+            <div class="d-flex justify-content-between mb-4 align-items-center">
+                <h5 class="fw-bold m-0">Manage Restaurant Expenses</h5>
+                <button class="btn btn-primary btn-sm px-3"><i class="fas fa-plus me-2"></i>Add Expense</button>
+            </div>
+            <div class="data-table-container">
+                <table class="table table-hover m-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Date</th>
+                            <th>Category</th>
+                            <th>Description</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="ps-4 fw-bold">Dec 01</td>
+                            <td>Stock Purchase</td>
+                            <td>Fresh vegetables from supplier</td>
+                            <td class="fw-bold text-danger">Rs 15,000</td>
+                            <td><span class="status-badge status-success">Paid</span></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 fw-bold">Dec 01</td>
+                            <td>Utilities</td>
+                            <td>Electricity Bill</td>
+                            <td class="fw-bold text-danger">Rs 8,500</td>
+                            <td><span class="status-badge status-info">Pending</span></td>
+                        </tr>
+                        <tr>
+                            <td class="ps-4 text-muted" colspan="5">Total Expenses (This Month): Rs 23,500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- INVENTORY View (unchanged ID, updated link text) -->
+        <div id="view-INVENTORY" class="view-section">
+            <div class="d-flex justify-content-between mb-4 align-items-center">
+                <h5 class="fw-bold m-0">Inventory Stocks</h5>
+                <button class="btn btn-outline-primary btn-sm"><i class="fas fa-plus me-2"></i>Add Item</button>
+            </div>
+            <div class="data-table-container">
+                <table class="table table-hover m-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Item Name</th>
+                            <th>Category</th>
+                            <th>Current Stock</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventory-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- WAITERS View (unchanged) -->
+        <div id="view-WAITERS" class="view-section">
+            <div class="d-flex justify-content-between mb-4 align-items-center">
+                <h5 class="fw-bold m-0">Staff Management</h5>
+                <button class="btn btn-primary btn-sm px-3">+ New Waiter</button>
+            </div>
+            <div class="data-table-container">
+                <table class="table table-hover m-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Name</th>
+                            <th>Role</th>
+                            <th>Orders Today</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="waiter-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SALES SUMMARY View (Modified ID from REPORTS) -->
+        <div id="view-SALES_SUMMARY" class="view-section">
+            <h5 class="fw-bold mb-4">Sales Summary (Monthly Report)</h5>
+            <div class="data-table-container">
+                <table class="table table-hover m-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Date</th>
+                            <th>Total Orders</th>
+                            <th>Dine-In</th>
+                            <th>Takeaway</th>
+                            <th>Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reports-list"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- MENU View (unchanged) -->
+        <div id="view-MENU" class="view-section">
+            <div class="d-flex justify-content-between mb-4 align-items-center">
+                <h5 class="fw-bold m-0">Menu Items</h5>
+                <button class="btn btn-primary btn-sm px-3">+ Add Dish</button>
+            </div>
+            <div class="data-table-container">
+                <table class="table table-hover m-0">
+                    <thead class="bg-light">
+                        <tr>
+                            <th class="ps-4">Item</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="menu-table"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- SETTINGS View (unchanged) -->
+        <div id="view-SETTINGS" class="view-section">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <div class="setting-card bg-white p-4 border rounded-4">
+                        <h5 class="fw-bold mb-4">System Configurations</h5>
+                        <div class="mb-3">
+                            <label class="form-label text-muted small fw-bold">RESTAURANT NAME</label>
+                            <input type="text" class="form-control" value="Spice Restaurant">
+                        </div>
+                        <div class="row mb-4">
+                            <div class="col-6"><label class="form-label text-muted small fw-bold">CURRENCY</label><input
+                                    type="text" class="form-control" value="Rs"></div>
+                            <div class="col-6"><label class="form-label text-muted small fw-bold">TAX RATE
+                                    (%)</label><input type="number" class="form-control" value="10"></div>
+                        </div>
+                        <div class="form-check form-switch mb-4">
+                            <input class="form-check-input" type="checkbox" id="printAuto" checked>
+                            <label class="form-check-label" for="printAuto">Auto Print Receipt on Checkout</label>
+                        </div>
+                        <button class="btn btn-dark px-4 fw-bold">Save Changes</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Mobile Navigation (unchanged) -->
+    <div class="mobile-nav">
+        <button class="btn btn-link text-dark" onclick="switchView('DASHBOARD')"><i
+                class="fas fa-chart-pie fs-5"></i></button>
+        <button class="btn btn-link text-dark" onclick="switchView('POS')"><i
+                class="fas fa-cash-register fs-5"></i></button>
+        <button class="btn btn-link text-dark" onclick="switchView('TABLES')"><i class="fas fa-chair fs-5"></i></button>
+        <button class="btn btn-link text-dark" onclick="toggleCart()"><i class="fas fa-shopping-bag fs-5"></i></button>
+    </div>
+
+    <script>
+        // --- RICH DATA (unchanged) ---
+        const PRODUCTS = [
+            { id: 1, name: 'Zinger Burger', price: 650, img: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=200' },
+            { id: 2, name: 'Beef Smash', price: 950, img: 'https://images.unsplash.com/photo-1550547660-d9450f859349?w=200' },
+            { id: 3, name: 'Club Sandwich', price: 550, img: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?w=200' },
+            { id: 4, name: 'Pepperoni Pizza', price: 1200, img: 'https://images.unsplash.com/photo-1628840042765-356cda07504e?w=200' },
+            { id: 5, name: 'Alfredo Pasta', price: 850, img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=200' },
+            { id: 6, name: 'Mint Mojito', price: 350, img: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=200' },
+            { id: 7, name: 'Coke Can', price: 100, img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=200' },
+            { id: 8, name: 'Fries', price: 300, img: 'https://images.unsplash.com/photo-1541592103048-4e2cacc9d119?w=200' }
+        ];
+        const CATS = ['All', 'Burger', 'Pizza', 'Pasta', 'Drinks', 'Sides'];
+
+        let TABLES = Array.from({ length: 12 }, (_, i) => ({ id: i + 1, name: `Table ${i + 1}`, status: i < 3 ? 'Occupied' : 'Free' }));
+
+        let INVENTORY = [
+            { name: 'Burger Buns', cat: 'Bakery', stock: 150, alert: 20 },
+            { name: 'Chicken Patty', cat: 'Frozen', stock: 12, alert: 15 },
+            { name: 'Mozzarella Cheese', cat: 'Dairy', stock: 5, alert: 8 },
+            { name: 'Coca Cola Cans', cat: 'Beverage', stock: 200, alert: 24 },
+            { name: 'Fresh Tomatoes', cat: 'Vegetable', stock: 8, alert: 10 }
+        ];
+
+        let WAITERS = [
+            { name: 'Ali Khan', role: 'Head Waiter', orders: 15, status: 'Active' },
+            { name: 'Sara Ahmed', role: 'Server', orders: 8, status: 'Active' },
+            { name: 'John Doe', role: 'Server', orders: 0, status: 'Break' },
+            { name: 'Kamran Ali', role: 'Server', orders: 12, status: 'Active' }
+        ];
+
+        let REPORTS = [
+            { date: 'Nov 30', orders: 145, dine: 80, take: 65, rev: '125,400' },
+            { date: 'Nov 29', orders: 132, dine: 75, take: 57, rev: '110,200' },
+            { date: 'Nov 28', orders: 150, dine: 90, take: 60, rev: '140,500' },
+            { date: 'Nov 27', orders: 120, dine: 60, take: 60, rev: '98,000' }
+        ];
+
+        let RECEIPTS = [
+            { id: 'ORD-1023', time: '12:30 PM', type: 'Dine-In', items: '2x Zinger', total: 1300, status: 'Paid' },
+            { id: 'ORD-1022', time: '12:15 PM', type: 'Takeaway', items: '1x Pizza', total: 1200, status: 'Paid' },
+            { id: 'ORD-1021', time: '11:45 AM', type: 'Dine-In', items: 'Pasta, Coke', total: 950, status: 'Served' }
+        ];
+
+        let cart = [];
+
+        // --- THEME LOGIC ---
+        function applyTheme(isDark) {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            if (isDark) {
+                body.classList.add('dark-theme');
+                if (icon) {
+                    icon.classList.remove('fa-sun');
+                    icon.classList.add('fa-moon');
+                }
+            } else {
+                body.classList.remove('dark-theme');
+                if (icon) {
+                    icon.classList.remove('fa-moon');
+                    icon.classList.add('fa-sun');
+                }
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.body.classList.contains('dark-theme');
+            const newThemeIsDark = !isDark;
+            applyTheme(newThemeIsDark);
+            localStorage.setItem('theme', newThemeIsDark ? 'dark' : 'light');
+        }
+
+        // --- INIT ---
+        window.onload = () => {
+            // 1. Apply Theme from Local Storage/OS preference
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                applyTheme(true);
+            } else if (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                applyTheme(true);
+            } else {
+                applyTheme(false);
+            }
+
+            // 2. Render content
+            renderDashboard();
+            renderPOS();
+            renderTables();
+            renderInventory();
+            renderWaiters();
+            renderReports();
+            renderReceiptsHistory();
+            renderMenuTable();
+        };
+
+        // --- NAVIGATION ---
+        function switchView(id) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById('view-' + id).classList.add('active');
+
+            // Updated titles mapping for new/renamed sections
+            const titles = {
+                POS: 'POS Terminal',
+                DASHBOARD: 'Main Dashboard',
+                TABLES: 'Floor Plan',
+                SALES_HISTORY: 'Sales History',
+                DELETED_SALES: 'Deleted Sales History',
+                EXPENSES: 'Manage Expenses',
+                INVENTORY: 'Manage Inventory',
+                WAITERS: 'Staff Management',
+                MENU: 'Menu Management',
+                SALES_SUMMARY: 'Sales Summary',
+                SETTINGS: 'Settings'
+            };
+            document.getElementById('page-title').innerText = titles[id] || id;
+
+            // Highlight logic needs event bubbling handling or ID matching
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            document.querySelector(`.sidebar .nav-item[onclick*="'${id}'"]`)?.classList.add('active');
+        }
+
+        // --- RENDERERS ---
+        function renderDashboard() {
+            const ctx = document.getElementById('salesChart').getContext('2d');
+            const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+            gradient.addColorStop(0, 'rgba(255, 107, 0, 0.2)');
+            gradient.addColorStop(1, 'rgba(255, 107, 0, 0)');
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Sales',
+                        data: [30, 45, 32, 50, 40, 60, 80],
+                        borderColor: '#FF6B00',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#FF6B00',
+                        pointBorderColor: '#fff',
+                        pointHoverRadius: 6,
+                        tension: 0.4,
+                        fill: true,
+                        backgroundColor: gradient
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: {
+                            display: true,
+                            grid: { color: 'rgba(0,0,0,0.03)', drawBorder: false },
+                            ticks: { font: { size: 10 } }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+            document.getElementById('top-items').innerHTML = PRODUCTS.slice(0, 3).map((p, i) => `
+                <div class="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom border-light">
+                    <div class="d-flex align-items-center gap-3">
+                        <img src="${p.img}" onerror="this.onerror=null; this.src='https://placehold.co/48x48/f5f5f5/667085?text=Food'" style="width:48px;height:48px;border-radius:12px;object-fit:cover;box-shadow:var(--shadow-sm)">
+                        <div>
+                            <div class="fw-bold small text-main">${p.name}</div>
+                            <div class="text-muted" style="font-size:0.75rem">120 Sold Today</div>
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <div class="fw-bold text-main small">Rs ${p.price * 120}</div>
+                        <div class="text-success" style="font-size:0.7rem"><i class="fas fa-caret-up"></i> 12%</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderPOS() {
+            const catIcons = { 'All': 'fa-th-large', 'Burger': 'fa-hamburger', 'Pizza': 'fa-pizza-slice', 'Pasta': 'fa-bowl-food', 'Drinks': 'fa-bottle-water', 'Sides': 'fa-drumstick-bite' };
+            document.getElementById('cat-list').innerHTML = CATS.map(c => `
+                <button class="cat-btn ${c === 'All' ? 'active' : ''}">
+                    <i class="fas ${catIcons[c] || 'fa-tag'}"></i>
+                    ${c}
+                </button>
+            `).join('');
+
+            document.getElementById('prod-grid').innerHTML = PRODUCTS.map(p => `
+                <div class="prod-card" onclick="addToCart(${p.id})">
+                    <img src="${p.img}" onerror="this.onerror=null; this.src='https://placehold.co/180x140/f5f5f5/667085?text=Food'" class="prod-img">
+                    <div class="prod-title">${p.name}</div>
+                    <div class="prod-price">Rs ${p.price}</div>
+                    <div class="add-btn-icon"><i class="fas fa-plus"></i></div>
+                </div>
+            `).join('');
+        }
+
+        function renderTables() {
+            document.getElementById('floor-grid').innerHTML = TABLES.map(t => `
+                <div class="table-card ${t.status === 'Occupied' ? 'occupied' : ''}" onclick="switchView('POS')">
+                    <i class="fas fa-couch"></i>
+                    <h5 class="fw-bold m-0">${t.name}</h5>
+                    <div class="small mt-2 ${t.status === 'Occupied' ? 'text-danger fw-bold' : 'text-muted'}">${t.status}</div>
+                </div>
+            `).join('');
+        }
+
+        function renderInventory() {
+            document.getElementById('inventory-list').innerHTML = INVENTORY.map(i => `
+                <tr>
+                    <td class="ps-4 fw-bold">${i.name}</td>
+                    <td>${i.cat}</td>
+                    <td>${i.stock}</td>
+                    <td><span class="status-badge ${i.stock < i.alert ? 'status-danger' : 'status-success'}">${i.stock < i.alert ? 'Low Stock' : 'In Stock'}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        function renderWaiters() {
+            document.getElementById('waiter-list').innerHTML = WAITERS.map(w => `
+                <tr>
+                    <td class="ps-4 fw-bold">${w.name}</td>
+                    <td>${w.role}</td>
+                    <td>${w.orders}</td>
+                    <td><span class="status-badge ${w.status === 'Active' ? 'status-success' : 'status-warning'}">${w.status}</span></td>
+                </tr>
+            `).join('');
+        }
+
+        // Renamed function to match new ID (SALES_SUMMARY)
+        function renderReports() {
+            document.getElementById('reports-list').innerHTML = REPORTS.map(r => `
+                <tr><td class="ps-4 fw-bold">${r.date}</td><td>${r.orders}</td><td>${r.dine}</td><td>${r.take}</td><td class="fw-bold text-success">Rs ${r.rev}</td></tr>
+            `).join('');
+        }
+
+        // Renamed function to match new ID (SALES_HISTORY)
+        function renderReceiptsHistory() {
+            document.getElementById('receipt-list').innerHTML = RECEIPTS.map(r => `
+                <tr><td class="ps-4 fw-bold">${r.id}</td><td>${r.time}</td><td>${r.type}</td><td>${r.items}</td><td class="fw-bold">Rs ${r.total}</td><td><span class="status-badge status-success">${r.status}</span></td></tr>
+            `).join('');
+        }
+
+        function renderMenuTable() {
+            document.getElementById('menu-table').innerHTML = PRODUCTS.map(p => `
+                <tr>
+                    <td class="ps-4"><div class="d-flex align-items-center gap-3"><img src="${p.img}" onerror="this.onerror=null; this.src='https://placehold.co/36x36/f5f5f5/667085?text=DISH'" style="width:36px;height:36px;border-radius:6px"><span>${p.name}</span></div></td>
+                    <td>Main Course</td>
+                    <td class="fw-bold">Rs ${p.price}</td>
+                    <td><button class="btn btn-sm btn-light border"><i class="fas fa-edit"></i></button></td>
+                </tr>
+            `).join('');
+        }
+
+        // --- CART LOGIC ---
+        function addToCart(id) {
+            let p = PRODUCTS.find(x => x.id === id);
+            let exist = cart.find(c => c.id === id);
+            if (exist) exist.qty++; else cart.push({ ...p, qty: 1 });
+            renderCart();
+        }
+
+        function renderCart() {
+            if (cart.length === 0) {
+                document.getElementById('cart-items').innerHTML = `
+                    <div class="text-center mt-5 text-muted small">
+                        <i class="fas fa-utensils fs-1 mb-3 opacity-25"></i><br>
+                        Your cart is empty
+                    </div>`;
+            } else {
+                document.getElementById('cart-items').innerHTML = cart.map(c => `
+                    <div class="cart-item">
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${c.name}</div>
+                            <div class="cart-item-price">Rs ${c.price}</div>
+                        </div>
+                        <div class="qty-control">
+                            <button class="qty-btn" onclick="event.stopPropagation(); updateQty(${c.id}, -1)"><i class="fas fa-minus"></i></button>
+                            <span class="qty-val">${c.qty}</span>
+                            <button class="qty-btn" onclick="event.stopPropagation(); updateQty(${c.id}, 1)"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            let sub = cart.reduce((a, b) => a + (b.price * b.qty), 0);
+            let tax = Math.round(sub * 0.1);
+            document.getElementById('tax').innerText = tax;
+            document.getElementById('total').innerText = sub + tax;
+            document.getElementById('subtotal').innerText = sub;
+        }
+
+        function checkout() {
+            if (cart.length === 0) return console.warn("Cart empty"); // Using console.warn instead of alert()
+
+            // Display Receipt
+            document.getElementById('rec-id').innerText = Date.now().toString().slice(-4);
+            document.getElementById('rec-items').innerHTML = cart.map(c => `<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px"><span>${c.name} x${c.qty}</span><span>${c.price * c.qty}</span></div>`).join('');
+            document.getElementById('rec-total').innerText = document.getElementById('total').innerText;
+            document.getElementById('rec-date').innerText = new Date().toLocaleTimeString();
+            document.getElementById('receiptModal').style.display = 'flex';
+
+            // Reset Cart
+            cart = [];
+            renderCart();
+        }
+
+        function updateQty(id, delta) {
+            let item = cart.find(x => x.id === id);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+                renderCart();
+            }
+        }
+        function closeReceipt() { document.getElementById('receiptModal').style.display = 'none'; }
+        function toggleCart() { document.getElementById('cart-panel').classList.toggle('open'); }
+        function setMode(btn) {
+            btn.parentElement.querySelectorAll('.btn').forEach(b => { b.classList.remove('btn-dark'); b.classList.add('btn-light'); });
+            btn.classList.remove('btn-light'); btn.classList.add('btn-dark');
+            document.getElementById('pos-info').innerText = btn.innerText === 'Dine-In' ? 'Select Table' : 'Walk-in';
+        }
+    </script>
+</body>
+
+</html>
